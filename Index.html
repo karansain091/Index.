@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <title>Just For You ❤️</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
   height:100vh;
   background:linear-gradient(120deg,#ff9a9e,#fad0c4);
@@ -55,7 +57,7 @@ button{
   margin-top:15px;
 }
 
-/* ❤️ hearts */
+/* ❤️ Floating hearts */
 .heart{
   position:fixed;
   bottom:-20px;
@@ -74,63 +76,75 @@ button{
 
 <div class="card" id="box">
   <h1>Will you be my Valentine? 💖</h1>
-  <p>I made this slowly… just like feelings grow.</p>
+  <p>I didn’t rush this… some things deserve time.</p>
+
   <button id="yes" onclick="yesFlow()">Yes 💕</button>
   <button id="no" onmouseover="moveNo()">No 💔</button>
+
   <div class="status" id="status"></div>
 </div>
 
-<!-- 🎶 Bollywood Music (Hidden YouTube Player) -->
-<iframe id="yt"
-src="https://www.youtube.com/embed/6FURuLYrR_Q?enablejsapi=1&autoplay=0&mute=0"
-style="display:none"></iframe>
+<!-- 🎵 Bollywood-Vibe Romantic Instrumental -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/10/04/audio_3b7d0c6b93.mp3" type="audio/mpeg">
+</audio>
 
 <script>
+/* 🎶 Music */
 let musicStarted=false;
+const music=document.getElementById("bgMusic");
+music.volume=0.6;
 
-/* 🎵 start music on first tap */
 function playMusic(){
   if(!musicStarted){
-    document.getElementById("yt").src += "&autoplay=1";
+    music.play();
     musicStarted=true;
   }
 }
 
-/* 😈 No button teasing */
+/* 😈 No button runs away */
 function moveNo(){
   const no=document.getElementById("no");
   no.style.left=Math.random()*(window.innerWidth-100)+"px";
   no.style.top=Math.random()*(window.innerHeight-50)+"px";
 }
 
-/* 💕 Yes → emotional flow */
+/* 💕 Yes emotional flow */
 function yesFlow(){
   const status=document.getElementById("status");
-  status.innerText="Thinking… ❤️";
 
-  setTimeout(()=>status.innerText="Processing feelings… 💭",1500);
-  setTimeout(()=>status.innerText="Almost there… ✨",3000);
+  status.innerText="Thinking about us… ❤️";
+  setTimeout(()=>status.innerText="Smiling without reason… 💭",1500);
+  setTimeout(()=>status.innerText="Heart says yes already… ✨",3000);
 
   setTimeout(()=>{
     document.body.innerHTML=`
-      <h1 style="color:white;text-align:center;font-size:32px;animation:fadeIn 1s ease">
-        YAYYYY ❤️🥰<br><br>
-        <span style="font-size:20px;">
-        “Tum meri favourite feeling ho.”
-        </span>
-      </h1>
+      <div style="
+        text-align:center;
+        color:white;
+        animation:fadeIn 1.2s ease;
+      ">
+        <h1 style="font-size:36px;">YAYYYY ❤️🥰</h1>
+
+        <p style="font-size:18px;margin-top:18px;line-height:1.7;">
+          Tum paas ho ya na ho,<br>
+          par tumhara ehsaas hamesha saath rehta hai.<br>
+          Shayad isi ko pyaar kehte hain… 💖
+        </p>
+      </div>
     `;
     setInterval(createHeart,200);
+    music.volume=0.8;
   },4500);
 }
 
-/* ❤️ hearts */
+/* ❤️ Hearts generator */
 function createHeart(){
   const h=document.createElement("div");
   h.className="heart";
   h.innerHTML="❤️";
   h.style.left=Math.random()*100+"vw";
-  h.style.fontSize=(20+Math.random()*20)+"px";
+  h.style.fontSize=(18+Math.random()*22)+"px";
   document.body.appendChild(h);
   setTimeout(()=>h.remove(),5000);
 }
